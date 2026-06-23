@@ -4,6 +4,8 @@ project(Exercises)
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 find_package(benchmark 1.9 QUIET)
 if (NOT benchmark_FOUND)
   include(FetchContent)
@@ -16,3 +18,8 @@ if (NOT benchmark_FOUND)
   option(BENCHMARK_ENABLE_LIBPFM "" OFF) # for performance counters
   FetchContent_MakeAvailable(benchmark)
 endif()
+
+add_executable(test test.cpp)
+target_link_libraries(test PRIVATE benchmark::benchmark)
+
+add_subdirectory(histograms)
