@@ -1,5 +1,5 @@
-function(add_runnable name source)
-  add_executable(${name} ${source})
+function(add_runnable name)
+  add_executable(${name} git ad${ARGN})
   add_custom_target(run_${name} 
     COMMAND $<TARGET_FILE:${name}>
   )
