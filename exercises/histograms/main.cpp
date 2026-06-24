@@ -4,7 +4,7 @@
 #include <cmath>
 
 int main() {
-  const std::size_t N = 400;
+  const std::size_t N = 25'000'000;
   std::philox4x64 rng{123489};
   std::normal_distribution<float> dist{0.0, 1.0};
   // float x = dist(rng);
@@ -32,8 +32,12 @@ int main() {
     hist[bin] = hist[bin] + 1;
   }
 
+  std::size_t maxconsole_size = 120;
+  std::size_t maxcount = *std::max_element(hist.begin(), hist.end());
+  double scale_factor = static_cast<double>(maxcount) / static_cast<double>(maxconsole_size);
+
   for (auto& s: hist) {
-    std::println("{}", std::string(s, '#'));
+    std::println("{}", std::string(static_cast<std::size_t>((static_cast<double>(s) / scale_factor)), '#'));
   }
 
 
