@@ -16,6 +16,14 @@ set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
     CACHE STRING "Flags used by the C++ compiler during RelWithDebInfo builds"
     FORCE)
 
+function(add_benchmark name)
+  add_executable(${name} ${ARGN})
+  target_link_libraries(${name} PRIVATE benchmark::benchmark)
+  add_custom_target(run_${name} 
+    COMMAND $<TARGET_FILE:${name}>
+  )
+endfunction()
+
 find_package(benchmark 1.9 QUIET)
 if (NOT benchmark_FOUND)
   include(FetchContent)
@@ -33,3 +41,5 @@ add_executable(test test.cpp)
 target_link_libraries(test PRIVATE benchmark::benchmark)
 
 add_subdirectory(histograms)
+
+add_benchmark(peakflop peakflop.cpp)
