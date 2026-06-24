@@ -6,6 +6,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
+set(CMAKE_CXX_FLAGS_RELEASE
+    "-O2 -DNDEBUG"
+    CACHE STRING "Flags used by the C++ compiler during Release builds"
+    FORCE)
+
+set(CMAKE_CXX_FLAGS_RELWITHDEBINFO
+    "-Og -g -DNDEBUG -fhardened"
+    CACHE STRING "Flags used by the C++ compiler during RelWithDebInfo builds"
+    FORCE)
+
 find_package(benchmark 1.9 QUIET)
 if (NOT benchmark_FOUND)
   include(FetchContent)
